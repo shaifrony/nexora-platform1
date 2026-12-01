@@ -712,7 +712,7 @@
           (o.seller_note?'<p class="muted"><b>Seller-এর আপডেট:</b> '+esc(o.seller_note)+'</p>':'')+
           '<p class="muted">এটি অর্ডার অনুরোধ; Payment সম্পন্ন হয়েছে বা Delivery বুক হয়েছে—এমন অর্থ নয়।</p>'+
           action+'</article>';
-      }).join("")+'</div><p class="muted" data-buyer-order-empty hidden>এই অবস্থায় কোনো অর্ডার নেই।</p>';
+      }).join("")+'</div><p class="muted" data-buyer-order-empty'+(rows.length?' hidden':'')+'>এই অবস্থায় কোনো অর্ডার নেই।</p>';
       await wireOrderDeliveryOperations(host,loadBuyerOrders);
       host.querySelectorAll("[data-buyer-orders-retry]").forEach(button=>button.addEventListener("click",()=>loadBuyerOrders()));
       const filterSelect=$("nxBuyerOrderStatusFilter");
