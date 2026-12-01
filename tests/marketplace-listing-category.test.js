@@ -1063,6 +1063,15 @@ const buyerSafeDeliverySql = fs.readFileSync(
   "utf8"
 );
 
+test("Buyer Order History shows an empty state when no orders exist and hides it when filtered cards exist", () => {
+  const buyerOrdersStart = js.indexOf("async function loadBuyerOrders()");
+  const buyerOrdersEnd = js.indexOf("async function updateSellerProductInventory", buyerOrdersStart);
+  assert.ok(buyerOrdersStart >= 0 && buyerOrdersEnd > buyerOrdersStart);
+  const buyerOrders = js.slice(buyerOrdersStart, buyerOrdersEnd);
+  assert.match(buyerOrders, /data-buyer-order-empty\x27\+\(rows\.length\?\x27 hidden\x27:\x27\x27\)\+/);
+  assert.match(buyerOrders, /if\(empty\)empty\.hidden=visible>0/);
+});
+
 test("Buyer order dashboard requests only the authenticated Buyer's customer-safe delivery projection", () => {
   const buyerOrdersStart = js.indexOf("async function loadBuyerOrders()");
   const buyerOrdersEnd = js.indexOf("async function updateSellerProductInventory", buyerOrdersStart);
