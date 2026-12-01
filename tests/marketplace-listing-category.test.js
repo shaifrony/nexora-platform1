@@ -1207,3 +1207,13 @@ test("Wholesale and Retail labels render consistently and safely across catalog 
   assert.match(js, /!\["wholesale",\s*"retail"\]\.includes\(v\.market_category\)/);
   assert.match(js, /ধরন নির্ধারিত হয়নি/);
 });
+
+
+test("Buyer Order History replaces its status-filter handler after every reload", () => {
+  const buyerOrdersStart = js.indexOf("async function loadBuyerOrders()");
+  const buyerOrdersEnd = js.indexOf("async function updateSellerProductInventory", buyerOrdersStart);
+  assert.ok(buyerOrdersStart >= 0 && buyerOrdersEnd > buyerOrdersStart);
+  const buyerOrders = js.slice(buyerOrdersStart, buyerOrdersEnd);
+  assert.match(buyerOrders, /if\(filterSelect\)filterSelect\.onchange=\(\)=>\{/);
+  assert.doesNotMatch(buyerOrders, /filterSelect\.addEventListener\("change"/);
+});
