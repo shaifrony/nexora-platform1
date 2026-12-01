@@ -1,6 +1,6 @@
 # NEXORA Work Tracker
 
-Updated: 2026-11-26 (CI #45751994115 passed on exact HEAD 172e2bb; 171/171 dependency-free tests, 10 focused PostgreSQL suites, 52 active migration filename/order validation and source snapshot passed; next sale-type label regression test is queued for CI)
+Updated: 2026-12-01 (CI #46564095935 passed on exact HEAD 34c6781; 172/172 dependency-free tests, 10 focused disposable PostgreSQL suites, 52 active migration filename/order checks, and recoverable source snapshot job passed)
 
 Recovery and ownership guide: [NEXORA Recovery & Ownership](NEXORA_RECOVERY_AND_OWNERSHIP.md). Development CI now publishes a tested source archive + full Git history bundle after successful branch validation (90-day artifact retention). Run #43663966808 verified both validation and snapshot jobs; artifact size 2,174,401 bytes, expires 2027-02-13. This is not a database/Storage backup; hosted backup and restore remain pre-launch gates.
 
@@ -2271,3 +2271,17 @@ Source audit surfaced UX friction to address next: multiple competing CTAs on Pr
 - This closes the previously pending localized Product sale-type label regression added in `tests/marketplace-listing-category.test.js`. Buyer/public Product cards and Product detail use escaped Bengali Wholesale/Retail labels and an explicit legacy-unclassified fallback; Seller/Admin mapping is aligned. This is source regression coverage, not browser/device acceptance.
 - Next M2 work remains constrained by the Buyer checklist: no historical Order identity snapshot migration until the approved Foundation baseline and migration history are reconciled. Continue with low-risk source/test work that does not require schema changes; browser/mobile E2E, real Auth/JWT/PostgREST/RLS/Storage and responsive/accessibility verification remain open.
 - No SQL/migration or database was changed. No NEXORA-TEST, Live/Hosted Supabase, `main`, Production, DNS or deployment was changed. Payment gateway and payout activation remain inactive.
+
+
+## 2026-12-01 — Buyer Order History snapshot source audit
+
+- Re-checked the current Development HEAD `34c678176fdc9b1813e701a3e5bf827a16db3537`; CI [#46564095935](https://github.com/shaifrony/nexora-platform1/actions/runs/46564095935) completed successfully on that exact SHA: 172/172 dependency-free tests, 10 focused disposable PostgreSQL suites, 52 active migration filename/order checks, and source snapshot upload all passed.
+- Re-inspected `marketplace.js` Buyer Order History: it selects order IDs, listing type/ID, commercial totals, statuses and timestamps, but no historical listing name or Seller Business Display Name. The UI therefore cannot safely show the original item/business names after a listing or profile is renamed.
+- Confirmed safe snapshot sources and order paths:
+  - Product direct order: `products.product_name`; approved Business Display Name from `public_businesses.display_name` for the Product's `business_id`.
+  - Service booking: `service_listings.service_name`; approved Business Display Name from `public_businesses.display_name` for the Service's `business_id`.
+  - Buyer Demand quotation order: `buyer_demands.product_name`; approved Business Display Name resolved by `public_businesses.seller_id = commerce_orders.seller_id`. Demand orders have no Product/Business ID and must not be fabricated as if they came from a specific Product.
+- Proposed immutable order-time fields for a future forward migration: nullable listing-name snapshot and nullable approved Seller Business Display Name snapshot. Populate them inside each of the three order-creation writers; retain null for legacy orders and show a neutral “historical name unavailable” fallback rather than joining mutable live listing/profile data.
+- Security requirements for implementation: snapshot only the public Business Display Name, never Seller personal profile/contact fields; reject or safely handle missing/unapproved/mismatched Business projection; prevent snapshot updates after order creation; preserve existing order IDs and source links.
+- Additional source-level issue recorded for a separate guarded fix: Product price-negotiation acceptance rechecks that the Product remains approved but does not repeat the approved `public_businesses` check at order conversion. The start-negotiation path does check it. Do not silently treat the start-time check as proof of acceptance-time approval.
+- **No schema, migration, frontend, database or hosted change made in this audit.** Snapshot DDL/trigger/RPC changes remain blocked until the Foundation baseline and complete migration history are reconciled and a genuine isolated Supabase Native Runtime replay is available.
