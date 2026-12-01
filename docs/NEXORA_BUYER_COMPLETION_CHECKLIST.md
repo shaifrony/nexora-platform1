@@ -65,6 +65,7 @@ Status: **Core Buyer Demand quotation/order flow staged; full Buyer completion b
 - [ ] Real Supabase Auth signup/confirmation, JWT, hosted trigger attachment, RLS and browser E2E পরীক্ষা; migration history reconcile না হওয়া পর্যন্ত deploy নয়।
 
 ### B-02 — Product visibility ও sale-type integrity
+- [x] Public Buyer Product cards ও Product detail-এর escaped Bengali Wholesale/Retail label এবং legacy-unclassified fallback regression test `tests/marketplace-listing-category.test.js`-এ যুক্ত; exact-HEAD Development CI [#45865182543](https://github.com/shaifrony/nexora-platform1/actions/runs/45865182543)-এ 172/172 dependency-free tests, 10 focused disposable PostgreSQL suites, 52 migration filename/order validation এবং source snapshotসহ PASS করেছে. Browser/mobile acceptance এখনো pending.
 - [x] Buyer signup ও Dashboard থেকে account-level Wholesale/Retail selector সরানো হয়েছে।
 - [x] Marketplace, Product Detail এবং Buyer Dashboard থেকে Buyer-category filter সরানো হয়েছে।
 - [x] Seller Product Listing-এ Wholesale/Retail দুটো sale type-ই বেছে নিতে পারে; account-level Seller category gate সরানো হয়েছে।
