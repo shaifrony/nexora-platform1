@@ -722,7 +722,7 @@
         cards.forEach(card=>{const show=filterSelect.value==="all"||card.dataset.status===filterSelect.value;card.hidden=!show;if(show)visible++;});
         const empty=host.querySelector("[data-buyer-order-empty]");
         if(empty)empty.hidden=visible>0;
-      });
+      };
       const empty=host.querySelector("[data-buyer-order-empty]");
       if(empty)empty.hidden=rows.length>0;
       if(!rows.length)host.innerHTML=summary+'<p class="muted">আপনার কোনো অর্ডার নেই। অর্ডার করলে এখানে Seller-এর উত্তর ও অগ্রগতি দেখতে পাবেন।</p>';
