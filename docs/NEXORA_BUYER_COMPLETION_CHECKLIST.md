@@ -495,3 +495,16 @@ Implementation rules:
 - Confirmed the Buyer Order History client query selects order and financial/status fields but does not retrieve a historical product/service name or Seller Business Display Name. The current schema does not define immutable order-time name/display-name snapshot columns. `listing_id` is a live foreign identifier, not a historical snapshot.
 - **Safe implementation boundary:** do not add guessed snapshot columns or a trigger yet. Product and Service use different listing tables; Buyer Demand orders may not refer to one specific Product; the approved public Business projection and exact source columns must be respected. A future forward migration must define nullable, immutable order-time display snapshots for Product, Service and Buyer Demand paths, with a safe fallback for legacy rows, and must capture the approved Business Display Name without exposing full Seller profiles.
 - Next design gate: verify the exact Product, Service and Business public-display source columns and current order-creation RPCs, then specify snapshot population for each order path and add SQL/source regression cases. This audit changed documentation only; no schema, SQL, frontend, hosted database, `main`, Production or deployment was changed.
+
+
+## 2026-12-01 — B-04 Buyer Order History snapshot source audit
+
+- [x] Re-inspect Buyer Order History query and document the missing immutable listing/business display names.
+- Confirmed source mapping: Product → `products.product_name`; Service → `service_listings.service_name`; Buyer Demand → `buyer_demands.product_name`. Product/Service Business Display Name comes from the approved `public_businesses` row by `business_id`; Demand Business Display Name is resolved by the approved public Seller projection using `seller_id`.
+- Buyer Demand orders do not have a Product/Business ID; do not invent one or join to an unrelated listing.
+- [ ] Add nullable, immutable order-time listing-name and approved Business Display Name snapshots to all three order writers after Foundation/migration-history reconciliation and isolated Supabase Native Runtime replay.
+- [ ] Add regression coverage for all three writers, rename-after-order immutability, missing/unapproved/mismatched Business projection, legacy null snapshots and denial of Seller personal/contact data.
+- [ ] Update Buyer Order History to render snapshots, with a neutral fallback for legacy rows; complete authenticated Buyer RLS/PostgREST and browser/mobile E2E.
+- Separate acceptance-time guard noted: Product price-negotiation order conversion must revalidate the approved Business projection, not rely only on the earlier negotiation-start check.
+- Evidence boundary: CI [#46564095935](https://github.com/shaifrony/nexora-platform1/actions/runs/46564095935) passed on exact HEAD `34c678176fdc9b1813e701a3e5bf827a16db3537` (172/172 dependency-free tests, 10 focused disposable PostgreSQL suites, 52 active migration filename/order checks and source snapshot). These tests do not validate hosted Auth/JWT/PostgREST/RLS or Buyer browser/mobile journeys.
+- Documentation/source audit only; no schema or database change, and no hosted migration applied.
