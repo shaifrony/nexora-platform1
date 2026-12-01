@@ -716,7 +716,7 @@
       await wireOrderDeliveryOperations(host,loadBuyerOrders);
       host.querySelectorAll("[data-buyer-orders-retry]").forEach(button=>button.addEventListener("click",()=>loadBuyerOrders()));
       const filterSelect=$("nxBuyerOrderStatusFilter");
-      if(filterSelect)filterSelect.addEventListener("change",()=>{
+      if(filterSelect)filterSelect.onchange=()=>{
         const cards=[...host.querySelectorAll("[data-buyer-order-card]")];
         let visible=0;
         cards.forEach(card=>{const show=filterSelect.value==="all"||card.dataset.status===filterSelect.value;card.hidden=!show;if(show)visible++;});
