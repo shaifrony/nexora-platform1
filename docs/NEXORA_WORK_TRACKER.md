@@ -2262,3 +2262,12 @@ Source audit surfaced UX friction to address next: multiple competing CTAs on Pr
 - Before new feature scope, close the M1 Buyer Order historical identity snapshot design gate with exact source-column/RPC mapping and regression plan; no schema change until the design and migration ordering are reviewed.
 - Then continue the lowest-risk incomplete Buyer journey item, updating the Buyer checklist and tracker with exact CI evidence.
 - Never modify `main`, Production, Live/Hosted Supabase, DNS or deployment; never apply hosted migrations without explicit approval.
+
+
+## 2026-12-01 — M2 Buyer sale-type label regression CI closeout
+
+- Re-verified the exact `nexora-development` branch HEAD `591c252a073d52ee52fe3d7af2888c9346d01524`, recent commits, this tracker and the exact-HEAD GitHub Actions run.
+- GitHub Actions [#45865182543](https://github.com/shaifrony/nexora-platform1/actions/runs/45865182543) completed successfully on that exact SHA. Both jobs passed: JavaScript syntax; **172/172 dependency-free regression tests**; all **10 focused disposable PostgreSQL suites**; **52 active migration filename/order validations**; and recoverable source snapshot + Git history bundle upload.
+- This closes the previously pending localized Product sale-type label regression added in `tests/marketplace-listing-category.test.js`. Buyer/public Product cards and Product detail use escaped Bengali Wholesale/Retail labels and an explicit legacy-unclassified fallback; Seller/Admin mapping is aligned. This is source regression coverage, not browser/device acceptance.
+- Next M2 work remains constrained by the Buyer checklist: no historical Order identity snapshot migration until the approved Foundation baseline and migration history are reconciled. Continue with low-risk source/test work that does not require schema changes; browser/mobile E2E, real Auth/JWT/PostgREST/RLS/Storage and responsive/accessibility verification remain open.
+- No SQL/migration or database was changed. No NEXORA-TEST, Live/Hosted Supabase, `main`, Production, DNS or deployment was changed. Payment gateway and payout activation remain inactive.
